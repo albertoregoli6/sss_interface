@@ -1,0 +1,17 @@
+#######################################################
+############## SSS SENSOR PARAMETERS ##################
+#######################################################
+
+mounting_angle:   28      # degrees (angle wrt the horizontal plane)
+beam_aperture:    60      # degrees
+samples:          1000    # number of samples for each beam
+range:            25      # meters
+
+#######################################################
+############ TVG COMPENSATION PARAMETERS ##############
+#######################################################
+
+K_b:              0.08
+K_g:              0.15
+sigma:            3
+percent:          1

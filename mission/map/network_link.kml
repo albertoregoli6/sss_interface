@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://earth.google.com/kml/2.2">
+<Document>
+  <NetworkLink>
+    <name>SSS Live Index</name>
+    <open>1</open>
+    <Link>
+      <href>file:///home/alberto/zeno_ws/src/sss_interface/mission/map/index.kml</href>
+      <refreshMode>onInterval</refreshMode>
+      <refreshInterval>3</refreshInterval>
+    </Link>
+  </NetworkLink>
+</Document>
+</kml>

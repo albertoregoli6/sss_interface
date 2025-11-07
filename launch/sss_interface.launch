@@ -1,0 +1,7 @@
+<launch>      
+  <group ns="sss_interface">
+    <rosparam file="$(find sss_interface)/config/params.yaml" />
+    <rosparam file="$(find sss_interface)/config/sss_params.yaml" />
+    <node respawn="true" name="sss_interface" pkg="sss_interface" type="sss_interface.py" output="screen"/>	        
+  </group>
+</launch>
