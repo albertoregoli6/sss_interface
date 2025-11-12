@@ -41,8 +41,8 @@ class SideScanInterface(object):
         self.K_g                 = rospy.get_param("/sss_interface/K_g", 0.15)
         self.sigma               = rospy.get_param("/sss_interface/sigma", 3)
         self.percent             = rospy.get_param("/sss_interface/percent", 1)
-        self.sss_blind_angle     = math.pi/2 - self.sss_beam_aperture/2 - self.sss_mountaing_angle
-
+        self.sss_blind_angle     = math.pi/2 - math.radians(self.sss_beam_aperture/2) - math.radians(self.sss_mountaing_angle)
+        
         # Parametri immagine
         self.image_height        = rospy.get_param("~image_height", 600)
         self.image_width         = rospy.get_param("~image_width", 2000)
@@ -130,7 +130,7 @@ class SideScanInterface(object):
     # Callback eventi del mouse e calcolo punti di interesse in LL
     def mouse_callback(self, event, x, y, flags, param):
         if event == cv2.EVENT_LBUTTONDOWN:
-            self.points_ll.append(self.pixel2LL([2*x, y]))
+            self.points_ll.append(self.pixel2LL([x/self.display_scale, y]))
             # disegna un piccolo cerchio sull'immagine
             if self.image is not None:
                 x_correct = int(x/self.display_scale)
